@@ -45,9 +45,9 @@ namespace Revit.Schedules
             var ft = (Autodesk.Revit.DB.ScheduleFilterType)System.Enum.Parse(typeof(Autodesk.Revit.DB.ScheduleFilterType), filterType);
             Autodesk.Revit.DB.ScheduleFilter filter;
 
-            if (value.GetType() == typeof(int))
+            if (value.GetType() == typeof(int) || value.GetType() == typeof(long))
             {
-                filter = new Autodesk.Revit.DB.ScheduleFilter(field.InternalScheduleField.FieldId, ft, (int)value);
+                filter = new Autodesk.Revit.DB.ScheduleFilter(field.InternalScheduleField.FieldId, ft, Convert.ToInt32(value));
             }
             else if (value.GetType() == typeof(double))
             {
